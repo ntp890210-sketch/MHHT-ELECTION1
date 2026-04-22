@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>媽咪樂第二屆勞資會議 勞方代表選舉公報</title>
+<style>
+  :root {
+    --crimson:  #7b2035;
+    --crimson-light: #a03050;
+    --gold:     #c8a84b;
+    --bg:       #faf7f4;
+    --card-bg:  #ffffff;
+    --text:     #2c2c2c;
+    --muted:    #666;
+    --border:   #e0d6cc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "微軟正黑體", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--crimson);
+    color: #fff;
+    text-align: center;
+    padding: 40px 24px 32px;
+  }
+  .header .sub { font-size: 13px; letter-spacing: 3px; opacity: .75; margin-bottom: 8px; }
+  .header h1 { font-size: 30px; font-weight: 900; letter-spacing: 2px; margin-bottom: 6px; }
+  .header h2 { font-size: 17px; font-weight: 400; opacity: .85; margin-bottom: 20px; }
+  .header-divider {
+    width: 80px; height: 3px;
+    background: var(--gold);
+    margin: 0 auto 20px;
+  }
+  .header-meta {
+    display: inline-flex; gap: 32px;
+    font-size: 13px; opacity: .8;
+  }
+
+  /* ── INFO BAR ── */
+  .info-bar {
+    background: #fff;
+    border-bottom: 2px solid var(--border);
+    padding: 18px 32px;
+  }
+  .info-grid {
+    max-width: 960px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 16px; text-align: center;
+  }
+  .info-item { padding: 12px 8px; }
+  .info-item .val {
+    font-size: 28px; font-weight: 900;
+    color: var(--crimson); line-height: 1;
+  }
+  .info-item .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* ── NOTICE BOX ── */
+  .notice {
+    max-width: 960px; margin: 24px auto 0;
+    padding: 0 24px;
+  }
+  .notice-box {
+    background: #fff8ee;
+    border-left: 4px solid var(--gold);
+    border-radius: 4px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #5a4000;
+  }
+  .notice-box strong { color: var(--crimson); }
+
+  /* ── SECTION TITLE ── */
+  .section-wrap { max-width: 960px; margin: 32px auto; padding: 0 24px; }
+  .district-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--crimson);
+  }
+  .district-badge {
+    background: var(--crimson);
+    color: #fff;
+    font-size: 12px; font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .district-title { font-size: 20px; font-weight: 900; color: var(--crimson); }
+  .district-meta { margin-left: auto; font-size: 12px; color: var(--muted); text-align: right; line-height: 1.5; }
+  .district-seats {
+    background: var(--gold);
+    color: #fff;
+    font-size: 13px; font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 3px;
+  }
+
+  /* ── CANDIDATE CARD ── */
+  .candidates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,.06);
+    transition: box-shadow .2s;
+  }
+  .card:hover { box-shadow: 0 4px 14px rgba(123,32,53,.15); }
+  .card-top {
+    background: var(--crimson);
+    color: #fff;
+    padding: 14px 16px 12px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .candidate-num {
+    width: 40px; height: 40px;
+    border: 2px solid rgba(255,255,255,.5);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 900;
+    flex-shrink: 0;
+  }
+  .card-name { font-size: 18px; font-weight: 700; }
+  .card-id   { font-size: 11px; opacity: .7; margin-top: 1px; }
+  .gender-badge {
+    margin-left: auto;
+    font-size: 11px;
+    background: rgba(255,255,255,.2);
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+  .card-body { padding: 14px 16px; }
+  .card-row {
+    display: flex; gap: 6px;
+    font-size: 12.5px;
+    padding: 4px 0;
+    border-bottom: 1px solid #f0ebe5;
+  }
+  .card-row:last-of-type { border-bottom: none; margin-bottom: 0; }
+  .card-row .label { color: var(--muted); min-width: 56px; flex-shrink: 0; }
+  .card-row .value { color: var(--text); font-weight: 500; }
+  .intro-section {
+    background: #faf7f4;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-top: 12px;
+  }
+  .intro-title {
+    font-size: 11px; color: var(--crimson); font-weight: 700;
+    letter-spacing: 1px; margin-bottom: 6px;
+  }
+  .intro-text { font-size: 12.5px; color: #444; line-height: 1.65; }
+
+  /* ── SINGLE CANDIDATE (內勤) ── */
+  .single-candidate .card { max-width: 400px; }
+
+  /* ── SCHEDULE TABLE ── */
+  .schedule-section {
+    max-width: 960px; margin: 8px auto 32px;
+    padding: 0 24px;
+  }
+  .schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  }
+  .schedule-table th {
+    background: var(--crimson); color: #fff;
+    padding: 10px 14px; text-align: center;
+    font-weight: 700; letter-spacing: 1px;
+  }
+  .schedule-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid #f0ebe5;
+    text-align: center;
+  }
+  .schedule-table tr:last-child td { border-bottom: none; }
+  .schedule-table tr:nth-child(even) td { background: #faf7f4; }
+  .schedule-table .highlight td { font-weight: 700; color: var(--crimson); }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--crimson);
+    color: rgba(255,255,255,.8);
+    text-align: center;
+    padding: 28px 24px;
+    font-size: 13px;
+    margin-top: 40px;
+  }
+  .footer strong { color: #fff; }
+
+  @media print {
+    body { font-size: 12px; }
+    .card:hover { box-shadow: none; }
+    .section-wrap { break-before: page; page-break-before: always; }
+    .schedule-section { break-before: page; page-break-before: always; }
+    .header, .info-bar, .notice { break-after: avoid; page-break-after: avoid; }
+    .notice { margin-bottom: 0; }
+    .district-header { break-after: avoid; page-break-after: avoid; }
+    .card { break-inside: avoid; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<div class="header">
+  <div class="sub">媽咪樂健康科技股份有限公司（MHHT）｜人力資源部</div>
+  <h1>第二屆勞資會議</h1>
+  <h2>勞方代表選舉公報</h2>
+  <div class="header-divider"></div>
+  <div class="header-meta">
+    <span>公告日期：中華民國 115 年 4 月 22 日（三）</span>
+    <span>投票日期：115 年 4 月 27 日（一）08:00–17:00</span>
+    <span>投票方式：線上電子投票（單一選區單記制）</span>
+  </div>
+</div>
+
+<!-- ══ INFO BAR ══ -->
+<div class="info-bar">
+  <div class="info-grid">
+    <div class="info-item">
+      <div class="val">11</div>
+      <div class="lbl">登記候選人數</div>
+    </div>
+    <div class="info-item">
+      <div class="val">5</div>
+      <div class="lbl">正式代表名額</div>
+    </div>
+    <div class="info-item">
+      <div class="val">2+</div>
+      <div class="lbl">女性保障名額</div>
+    </div>
+    <div class="info-item">
+      <div class="val">4</div>
+      <div class="lbl">選區數</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ NOTICE ══ -->
+<div class="notice">
+  <div class="notice-box">
+    <strong>【投票提醒】</strong>
+    本次選舉採「單一選區單記制」，每位夥伴<strong>只能在自己所屬選區投 1 票</strong>，選出該選區代表。
+    
+    當選名額：女性當選名額不得少於 <strong>2 人</strong>（辦法第 6 條）。
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     選區 1｜內勤選區
+     ══════════════════════════════════════ -->
+<div class="section-wrap">
+  <div class="district-header">
+    <span class="district-badge">選區 1</span>
+    <span class="district-title">內勤選區</span>
+    <span class="district-seats">應選 1 席</span>
+    <div class="district-meta">
+      選舉人數 44 人（12.4%）<br>
+      內勤全體員工（跨全台各區）
+    </div>
+  </div>
+
+  <div class="candidates-grid">
+
+    <!-- 候選人 1 -->
+    <div class="card">
+      <div class="card-top">
+        <div class="candidate-num">1</div>
+        <div>
+          <div class="card-name">侯伯彰</div>
+          <div class="card-id">員工編號：A24215</div>
+        </div>
+        <div class="gender-badge">男</div>
+      </div>
+      <div class="card-body">
+        <div class="card-row"><span class="label">服務駐點</span><span class="value">內勤選區</span></div>
+        <div class="card-row"><span class="label">現任職務</span><span class="value">專案經理</span></div>
+        <div class="card-row"><span class="label">到職日期</span><span class="value">2024 年 10 月 21 日（年資約 1 年 6 個月）</span></div>
+        <div class="intro-section">
+          <div class="intro-title">參選自我介紹</div>
+          <div class="intro-text">善於傾聽、了解同理他人，重視公義價值。希望降低勞務理解落差，打造公平職場。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 候選人 2 -->
+    <div class="card">
+      <div class="card-top">
+        <div class="candidate-num">2</div>
+        <div>
+          <div class="card-name">陳俊達</div>
+          <div class="card-id">員工編號：A24168</div>
+        </div>
+        <div class="gender-badge">男</div>
+      </div>
+      <div class="card-body">
+        <div class="card-row"><span class="label">服務駐點</span><span class="value">南台中</span></div>
+        <div class="card-row"><span class="label">現任職務</span><span class="value">駐點經理</span></div>
+        <div class="card-row"><span class="label">到職日期</span><span class="value">2024 年 9 月 2 日（年資約 1 年 7 個月）</span></div>
+        <div class="intro-section">
+          <div class="intro-title">參選自我介紹</div>
+          <div class="intro-text">具現場管理與溝通經驗，熟悉同仁需求，願傾聽並反映意見，協助建立公平透明環境，為同仁瞭解規範及爭取完整的權益。</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     選區 2｜北部選區
+     ══════════════════════════════════════ -->
+<div class="section-wrap">
+  <div class="district-header">
+    <span class="district-badge">選區 2</span>
+    <span class="district-title">北部選區</span>
+    <span class="district-seats">應選 1 席</span>
+    <div class="district-meta">
+      選舉人數 91 人（25.7%）<br>
+      板橋 15、永和 10、桃園 16、中壢 19、八德 9、新竹 22
+    </div>
+  </div>
+
+  <div class="candidates-grid">
+
+    <!-- 候選人 1 -->
+    <div class="card">
+      <div class="card-top">
+        <div class="candidate-num">1</div>
+        <div>
+          <div class="card-name">高燕菁</div>
+          <div class="card-id">員工編號：A17100</div>
+        </div>
+        <div class="gender-badge">女</div>
+      </div>
+      <div class="card-body">
+        <div class="card-row"><span class="label">服務駐點</span><span class="value">桃園</span></div>
+        <div class="card-row"><span class="label">現任職務</span><span class="value">金牌組長</span></div>
+        <div class="card-row"><span class="label">到職日期</span><span class="value">2017 年 10 月 3 日（年資約 8 年 6 個月）</span></div>
+        <div class="intro-section">
+          <div class="intro-title">參選自我介紹</div>
+          <div class="intro-text">活潑自律、具服務熱忱，熟悉第一線需求，願傾聽與溝通。希望站在勞方角度，為北區管家發聲，真實反映第一線需求與困難，成為公司與管家之間的穩定橋樑。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 候選人 2 -->
+    <div class="card">
+      <div class="card-top">
+        <div class="candidate-num">2</div>
+        <div>
+          <div class="card-name">盧倩如</div>
+          <div class="card-id">員工編號：A17070</div>
+        </div>
+        <div class="gender-badge">女</div>
+      </div>
+      <div class="card-body">
+        <div class="card-row"><span class="label">服務駐點</span><span class="value">板橋</span></div>
+        <div class="card-row"><span class="label">現任職務</span><span class="value">金牌組長</span></div>
+        <div class="card-row"><span class="label">到職日期</span><span class="value">2017 年 7 月 19 日（年資約 8 年 9 個月）</span></div>
+        <div class="intro-section">
+          <div class="intro-title">參選自我介紹</div>
+          <div class="intro-text">用心傾聽管家心聲，真誠反映每一份訴求，促進勞資良好溝通，共同建立互信與平衡的工作環境。希望協助取得勞資雙方利益平衡及合作關係。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 候選人 3 -->
+    <div class="card">
+      <div class="card-top">
+        <div class="candidate-num">3</div>
+        <div>
+          <div class="card-name">吳兆菊</div>
+          <div class="card-id">員工編號：A21064</div>
+        </div>
+        <div class="gender-badge">女</div>
+      </div>
+      <div class="card-body">
+        <div class="card-row"><span class="label">服務駐點</span><span class="value">中壢</span></div>
+        <div class="card-row"><span class="label">現任職務</span><span class="value">金牌組長</span></div>
+        <div class="card-row"><span class="label">到職日期</span><span class="value">2021 年 4 月 22 日（年資約 5 年）</span></div>
+        <div class="intro-section">
+          <div class="intro-title">參選自我介紹</div>
+          <div class="intro-text">長期在第一線帶領團隊，理解夥伴需求，也熟悉制度運作。希望用溝通與同理，成為公司與夥伴之間的橋樑，把現場的聲音好好整理傳達，讓團隊更安心、更穩定。</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     選區 3｜中南選區
+     ══════════════════════════════════════ -->
+<div class="section-wrap">
+  <div class="district-header">
+    <span class="district-badge">選區 3</span>
+    <span class="district-title">中南選區</span>
+    <span class="district-seats">應選 1 席</span>
+    <div class="district-meta">
+      選舉人數 90 人（25.4%）<br>
+      北台中 15、北屯 19、南台中 20、永康 13、北台南 11、東台南 12
+    </div>
+  </div>
+
+  <div class="candidates-grid">
+
+    <!-- 候選人 1 -->
+    <div class="card">
+      <div class="card-top">
+        <div class="candidate-num">1</div>
+        <div>
+          <div class="card-name">余輔婕</div>
+          <div class="card-id">員工編號：A14052</div>
+        </div>
+        <div class="gender-badge">女</div>
+      </div>
+      <div class="card-body">
+        <div class="card-row"><span class="label">服務駐點</span><span class="value">北台南</span></div>
+        <div class="card-row"><span class="label">現任職務</span><span class="value">金牌組長</span></div>
+        <div class="card-row"><span class="label">到職日期</span><span class="value">2014 年 9 月 24 日（年資約 11 年 7 個月）</span></div>
+        <div class="intro-section">
+          <div class="intro-title">參選自我介紹</div>
+          <div class="intro-text">希望能夠爭取大家的權益，代表夥伴的聲音，讓工作環境更加公平合理。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 候選人 2 -->
+    <div class="card">
+      <div class="card-top">
+        <div class="candidate-num">2</div>
+        <div>
+          <div class="card-name">徐美延</div>
+          <div class="card-id">員工編號：A18130</div>
+        </div>
+        <div class="gender-badge">女</div>
+      </div>
+      <div class="card-body">
+        <div class="card-row"><span class="label">服務駐點</span><span class="value">東台南</span></div>
+        <div class="card-row"><span class="label">現任職務</span><span class="value">金牌組長</span></div>
+        <div class="card-row"><span class="label">到職日期</span><span class="value">2018 年 6 月 19 日（年資約 7 年 10 個月）</span></div>
+        <div class="intro-section">
+          <div class="intro-title">參選自我介紹</div>
+          <div class="intro-text">我是東台南金牌組長徐美延，希望能代表為管家發聲，爭取大家的權利，讓每位夥伴的付出都能被看見。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 候選人 3 -->
+    <div class="card">
+      <div class="card-top">
+        <div class="candidate-num">3</div>
+        <div>
+          <div class="card-name">鍾燕嬌</div>
+          <div class="card-id">員工編號：A18037</div>
+        </div>
+        <div class="gender-badge">女</div>
+      </div>
+      <div class="card-body">
+        <div class="card-row"><span class="label">服務駐點</span><span class="value">永康</span></div>
+        <div class="card-row"><span class="label">現任職務</span><span class="value">金牌組長</span></div>
+        <div class="card-row"><span class="label">到職日期</span><span class="value">2018 年 3 月 9 日（年資約 8 年 1 個月）</span></div>
+        <div class="intro-section">
+          <div class="intro-title">參選自我介紹</div>
+          <div class="intro-text">✔ 善於傾聽與溝通，能同理夥伴<br>✔ 做事穩定細心，具責任感<br>✔ 重視團隊合作，願意為大家多做一步<br>希望成為勞資之間的橋樑，讓彼此更理解，共同打造安心穩定的工作環境。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 候選人 4 -->
+    <div class="card">
+      <div class="card-top">
+        <div class="candidate-num">4</div>
+        <div>
+          <div class="card-name">城碧穗</div>
+          <div class="card-id">員工編號：A21094</div>
+        </div>
+        <div class="gender-badge">女</div>
+      </div>
+      <div class="card-body">
+        <div class="card-row"><span class="label">服務駐點</span><span class="value">永康</span></div>
+        <div class="card-row"><span class="label">現任職務</span><span class="value">組長</span></div>
+        <div class="card-row"><span class="label">到職日期</span><span class="value">2021 年 6 月 29 日（年資約 4 年 9 個月）</span></div>
+        <div class="intro-section">
+          <div class="intro-title">參選自我介紹</div>
+          <div class="intro-text">我具備溝通協調能力與服務熱忱，擅長傾聽需求並轉化為具體行動。希望代表勞方出聲，讓夥伴的聲音真正被聽見。</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     選區 4｜高雄屏東選區
+     ══════════════════════════════════════ -->
+<div class="section-wrap">
+  <div class="district-header">
+    <span class="district-badge">選區 4</span>
+    <span class="district-title">高雄屏東選區</span>
+    <span class="district-seats">應選 2 席</span>
+    <div class="district-meta">
+      選舉人數 129 人（36.4%）<br>
+      旗艦店 23、北高雄 20、三民 21、鼓山 21、苓雅 14、前鎮 14、鳳山 10、屏東 6
+    </div>
+  </div>
+
+  <div class="candidates-grid">
+
+    <!-- 候選人 1 -->
+    <div class="card">
+      <div class="card-top">
+        <div class="candidate-num">1</div>
+        <div>
+          <div class="card-name">林依蓉</div>
+          <div class="card-id">員工編號：A20184</div>
+        </div>
+        <div class="gender-badge">女</div>
+      </div>
+      <div class="card-body">
+        <div class="card-row"><span class="label">服務駐點</span><span class="value">鼓山</span></div>
+        <div class="card-row"><span class="label">現任職務</span><span class="value">金牌組長</span></div>
+        <div class="card-row"><span class="label">到職日期</span><span class="value">2020 年 8 月 24 日（年資約 5 年 8 個月）</span></div>
+        <div class="intro-section">
+          <div class="intro-title">參選自我介紹</div>
+          <div class="intro-text">收集資訊，敢為管家發聲。希望匯整各方意見，讓每位夥伴的需求都能在勞資會議中被正式討論與回應。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 候選人 2 -->
+    <div class="card">
+      <div class="card-top">
+        <div class="candidate-num">2</div>
+        <div>
+          <div class="card-name">張惠嵐</div>
+          <div class="card-id">員工編號：A20203</div>
+        </div>
+        <div class="gender-badge">女</div>
+      </div>
+      <div class="card-body">
+        <div class="card-row"><span class="label">服務駐點</span><span class="value">旗艦店</span></div>
+        <div class="card-row"><span class="label">現任職務</span><span class="value">金牌組長</span></div>
+        <div class="card-row"><span class="label">到職日期</span><span class="value">2020 年 9 月 16 日（年資約 5 年 7 個月）</span></div>
+        <div class="intro-section">
+          <div class="intro-title">參選自我介紹</div>
+          <div class="intro-text">期望促進勞資和諧，保障合理權益，善盡協商效率與理性溝通，積極為同仁爭取公平條件，提升媽咪樂整體效益。</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ SCHEDULE ══ -->
+<div class="schedule-section">
+  <div class="district-header">
+    <span class="district-title" style="font-size:17px;">選舉時程一覽</span>
+  </div>
+  <table class="schedule-table">
+    <thead>
+      <tr>
+        <th>項目</th>
+        <th>日期</th>
+        <th>備註</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>選舉公告發布</td><td>115 年 4 月 13 日（一）</td><td>公告並同步通知各駐點</td></tr>
+      <tr><td>參選登記截止</td><td>115 年 4 月 19 日（日）</td><td>填寫 Google 表單</td></tr>
+      <tr class="highlight"><td>選舉公報發布</td><td>115 年 4 月 22 日（三）</td><td>本公告（公告候選人名單）</td></tr>
+      <tr class="highlight"><td>線上投票</td><td>115 年 4 月 27 日（一）08:00–17:00</td><td>投票連結將另行公告之</td></tr>
+      <tr><td>開票暨當選名單公告</td><td>115 年 4 月 27 日 17:30 前</td><td>含性別保障名額確認</td></tr>
+      <tr><td>代表名冊送勞工局備查</td><td>115 年 4 月 28 日（二）</td><td>完成法定備查程序</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<div class="footer">
+  <strong>媽咪樂健康科技股份有限公司（MHHT）</strong>　人力資源部 謹啟<br>
+  中華民國 115 年 4 月 22 日　　如有疑問請洽人資部：hrmommyhappy@gmail.com
+</div>
+
+</body>
+</html>
